@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Prompt Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <h1>AI Prompt Library</h1>
+        <p class="subtitle">Save, tag, and reuse your best prompts.</p>
+      </div>
+      <button id="clearAllBtn" class="btn btn-ghost small">
+        Clear All
+      </button>
+    </header>
+
+    <section class="layout">
+      <!-- Left: Add / Edit Form -->
+      <section class="panel">
+        <h2>Add New Prompt</h2>
+        <form id="promptForm" class="form">
+          <div class="form-group">
+            <label for="title">Title <span class="muted">(optional)</span></label>
+            <input type="text" id="title" placeholder="E.g. YouTube Script Generator" />
+          </div>
+
+          <div class="form-group">
+            <label for="promptText">Prompt</label>
+            <textarea
+              id="promptText"
+              rows="5"
+              placeholder="Write your full prompt here..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="tags">Tags <span class="muted">(comma separated)</span></label>
+            <input
+              type="text"
+              id="tags"
+              placeholder="content, youtube, hooks"
+            />
+          </div>
+
+          <button type="submit" class="btn primary" id="saveBtn">Save Prompt</button>
+          <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>Cancel Edit</button>
+        </form>
+      </section>
+
+      <!-- Right: Filters + List -->
+      <section class="panel">
+        <div class="filters">
+          <div class="form-group">
+            <label for="search">Search</label>
+            <input
+              type="text"
+              id="search"
+              placeholder="Search by title or text..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="tagFilter">Filter by tag</label>
+            <select id="tagFilter">
+              <option value="">All tags</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="promptCount" class="muted count"></div>
+
+        <ul id="promptList" class="prompt-list">
+          <!-- Prompts injected here -->
+        </ul>
+      </section>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
